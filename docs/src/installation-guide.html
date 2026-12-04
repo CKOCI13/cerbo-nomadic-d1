@@ -116,7 +116,7 @@ pin 8 CAN-L) and the <i>D1 Bidirectional DC-DC Converter Manual</i>, Rev D.</p>
   check of the ground difference.</div></div>
 <div class="panel red" style="margin:8pt 0">Never connect any of the network-cable wires to the D1's HV+ or LV+ terminals. They only join the D1's labelled CAN_H and CAN_L wires.</div>
 <div class="step"><div class="id">2f</div><div><b>Check the D1's two voltage wires (KL30 and KL15).</b> The D1 needs both to work at all, and without them it's also
-  silent on CAN. If your D1 already works today, they're already in place: just check them. On the Grand Design LTV1 both
+  silent on CAN. If your D1 already works today, they're already in place: just check them. On the Grand Design LVT1 both
   are joined to one always-on, fused 12 V wire, which keeps the D1 always enabled.
   <table><tr><th>Wire</th><th>Connect to</th></tr>
   <tr><td>KL30</td><td>A permanent 12 V supply (9–16 V, up to 2 A) through a 3 A fuse close to the 12 V source</td></tr>
@@ -196,7 +196,7 @@ profile to "CAN-bus BMS LV (500 kbit/s)" and run this again.</pre>
   <tr><td><code>automatic = limited</code></td><td>Leave as limited: in Automatic the Cerbo makes the D1's own buck / boost choices and keeps it within your current limits. (<code>hands_off</code>: Automatic sends nothing)</td></tr>
   <tr><td><code>boost_voltage = 55.2</code></td><td>The 48 V target used when you choose Boost. Set it to your 48 V battery's charge voltage</td></tr>
   <tr><td><code>buck_voltage = 13.5</code></td><td>The 12 V target used when you choose Buck. 13.5 V charges the chassis batteries properly (it's also the D1's maximum)</td></tr>
-  <tr><td><code>buck_current_limit</code>, <code>boost_current_limit</code></td><td>The output current used for Buck (D1 max 178 A) and Boost (D1 max 57 A). Keep them within your wiring and fuses. <b>Boost is counted on the 48 V side.</b> The 12 V cable then carries up to about 5 times as many amps. For example, 30 A of boost can mean about 154 A on the 12 V cable. See <i>Limiting current</i> in README.md. The maximums are preset for a stock LTV1 (2 AWG, 150 A fuse): 120 A buck, 23 A boost</td></tr>
+  <tr><td><code>buck_current_limit</code>, <code>boost_current_limit</code></td><td>The output current used for Buck (D1 max 178 A) and Boost (D1 max 57 A). Keep them within your wiring and fuses. <b>Boost is counted on the 48 V side.</b> The 12 V cable then carries up to about 5 times as many amps. For example, 30 A of boost can mean about 154 A on the 12 V cable. See <i>Limiting current</i> in README.md. The maximums are preset for a stock LVT1 (2 AWG, 150 A fuse): 120 A buck, 23 A boost</td></tr>
   <tr><td><code>..._min</code> / <code>..._max</code> lines</td><td>Safety limits. They're preset to the D1 manual's ranges; tighten them if your batteries, cables or fuses need it</td></tr>
   <tr><td><code>custom_name = DC-DC D1</code></td><td>The name shown on the Cerbo and in VRM</td></tr>
   <tr><td><code>password =</code></td><td>Optional: a password to unlock the web page's buttons (without one the page is view-only)</td></tr></table>Nobody can set a value outside the limits, whether from the Cerbo screen, VRM or the web page.</div></div>
@@ -288,7 +288,7 @@ its own logic when the Cerbo stops sending commands, or keeps following the last
 <div class="step"><div class="id">T2</div><div>Choose <b>Automatic</b>. Within a few seconds Status should show what the D1 does on its own: <b>Autonomous</b>, <b>Standby</b> (12 V side 12.5–13.5 V), <b>Buck</b> (below 12.5 V) or <b>Boost</b> (13.5–16 V).</div></div>
 <div class="step"><div class="id">T3</div><div>Choose <b>Buck</b> again, then unplug the CAN cable at the Cerbo. With a meter on the D1's 12 V terminals, watch whether the D1 keeps regulating to 13.5 V, stops, or goes back to its own logic (about 13.4 V). Plug the cable back in.</div></div>
 <div class="panel amber">The D1 might seem stuck on the last command. For example, it stays in Standby in Automatic while the 12 V side is below 12.5 V.
-If so, switch KL15 off and on to restart it. If KL15 is joined to KL30, as on the LTV1, pull that wire's fuse for a few seconds. Then tell Nomadic what you saw. Until you know how it behaves, don't count on the Cerbo's limits while it restarts or updates.</div>
+If so, switch KL15 off and on to restart it. If KL15 is joined to KL30, as on the LVT1, pull that wire's fuse for a few seconds. Then tell Nomadic what you saw. Until you know how it behaves, don't count on the Cerbo's limits while it restarts or updates.</div>
 
 <h2><span class="num">?</span>Troubleshooting</h2>
 <table>
