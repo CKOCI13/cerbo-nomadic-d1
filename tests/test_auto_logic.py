@@ -160,7 +160,7 @@ class ControllerAutomaticTest(unittest.TestCase):
         self.c.update({'buck_current_limit': 60})
         self.assertEqual(self.run_for(12.2, 3)['current_limit'], 60)
         with self.assertRaises(ValueError):
-            self.c.update({'buck_current_limit': 121})   # config maximum for the LTV1 is 120
+            self.c.update({'buck_current_limit': 121})   # config maximum for the LVT1 is 120
 
     def test_reversing_still_passes_through_off(self):
         self.run_for(12.2, 3)                                # buck
@@ -227,7 +227,7 @@ class ClosedLoopTest(unittest.TestCase):
         self.assertLessEqual(max(abs(s[2]) for s in self.limited), 120)
 
     def test_left_alone_the_d1_draws_far_more_than_a_150_amp_fuse(self):
-        # Why the LTV1 needs this: the D1's own logic at its factory limits.
+        # Why the LVT1 needs this: the D1's own logic at its factory limits.
         self.assertGreater(max(abs(s[2]) for s in self.hands_off), 150)
 
     def test_it_bucks_and_boosts_by_itself(self):

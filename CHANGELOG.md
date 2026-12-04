@@ -24,7 +24,7 @@ What changed in each version of the driver (`VERSION` in `dbus-nomadic-dcdc/dbus
 - **Warning and alarm.** The converter says nothing until it starts derating, so the driver warns first. Levels from the D1 manual (Rev D, IV.B): full output up to 221 °F (105 °C), derating 221–248 °F, fault above 248 °F (120 °C). Defaults: **warning at 212 °F (100 °C)**, **alarm at 221 °F (105 °C)**, in a new `[temperature]` part of `config.ini`. The switch pane's Alarm item names it ("Temperature high" / "Temperature very high", red at the alarm), `/Alarms/HighTemperature` carries it, and the web page shows the level and a message. Each clears 5 °F (3 °C) below where it came on. Display only: nothing sent to the D1 changes.
 - **Safe Test Plan:** the "stop at once" rule now points at the 212 °F warning instead of 176 °F, since a D1 boosting hard normally reads about 180 °F.
 - Also in this release, from updates that hadn't been merged yet:
-  - **Safe built-in current limits.** If `config.ini` is missing or a limit line is deleted, the driver falls back to the same limits as the shipped file (buck 120 A, boost 23 A on the 48 V side, for a stock LTV1's 2 AWG cable on a 150 A fuse) instead of the D1's factory 178 A / 57 A.
+  - **Safe built-in current limits.** If `config.ini` is missing or a limit line is deleted, the driver falls back to the same limits as the shipped file (buck 120 A, boost 23 A on the 48 V side, for a stock LVT1's 2 AWG cable on a 150 A fuse) instead of the D1's factory 178 A / 57 A.
   - **Web page is view-only without a password.** With `password` empty (the default) the page still shows everything, but its buttons are greyed out and `POST /api/control` is refused (`403`) until a password is set. The Cerbo screen and VRM are unchanged.
   - **Stricter automatic port detection.** `interface = auto` only accepts a CAN port once it has heard 8-byte frames of both the converter's status (0x066) and readings (0x088), so a stray frame on another bus can't make the driver start sending there.
   - **Fahrenheit.** The web page shows temperatures in the unit set on the Cerbo (**Settings → General → Display & Appearance → Data units → Temperature**); `temperature_unit = fahrenheit` or `celsius` in `[web]` forces one. Docs give °F first.
@@ -55,8 +55,8 @@ What changed in each version of the driver (`VERSION` in `dbus-nomadic-dcdc/dbus
 - **USB file names:** the README and guide now warn that a browser-renamed file such as `... (1).tar.gz` is skipped by the Cerbo (names with spaces don't work) and must be renamed back.
 - **Boost current limit explained:** `boost_current_limit` is counted on the 48 V side, so the 12 V cable and breaker carry up to about 5 times as many amps (30 A boost is about 154 A on the 12 V side at worst). The README, `config.ini` and the guide now give the conversion and a worked example for a 150 A breaker.
 - **D1 manual Rev D:** references updated from Rev C. The guide now gives Rev D's fuses: 3 A for KL30 and 1 A for KL15.
-- **Current limits preset for a stock Grand Design LTV1** (2 AWG cable on a 150 A fuse, kept to 120 A): `buck_current_limit_max = 120`, `boost_current_limit_max = 23` (about 118 A on the 12 V side at worst), and Boost now starts at 20 A. Raise them only if your cable and fuse are bigger.
-- **KL15 joined to KL30** (as on the LTV1): the safety notes and troubleshooting now say to pull that wire's fuse, since there is no KL15 switch.
+- **Current limits preset for a stock Grand Design LVT1** (2 AWG cable on a 150 A fuse, kept to 120 A): `buck_current_limit_max = 120`, `boost_current_limit_max = 23` (about 118 A on the 12 V side at worst), and Boost now starts at 20 A. Raise them only if your cable and fuse are bigger.
+- **KL15 joined to KL30** (as on the LVT1): the safety notes and troubleshooting now say to pull that wire's fuse, since there is no KL15 switch.
 
 ## 1.4.0 (2026-10-17): test release
 

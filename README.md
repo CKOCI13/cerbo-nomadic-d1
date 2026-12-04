@@ -168,13 +168,13 @@ The driver is careful by design:
   own logic and factory limits, exactly as without a Cerbo.
 - **Every value is checked against limits** that you set in [`config.ini`](dbus-nomadic-dcdc/config.ini).
   The voltage limits are the D1 manual's own ranges: 10–13.5 V for buck and 42–57.8 V for boost. The current
-  limits suit a stock Grand Design LTV1, which has 2 AWG cable on a 150 A fuse. They are 120 A for buck and 23 A
+  limits suit a stock Grand Design LVT1, which has 2 AWG cable on a 150 A fuse. They are 120 A for buck and 23 A
   for boost. Either way, that keeps the 12 V cable under 120 A.
 - **Changing between buck and boost** always passes through Off for a second.
 - **A test timer** (optional) switches Buck or Boost back to Off after a few minutes.
 - **The D1 protects itself** against over-voltage, over-current, short circuits and overheating.
 - **The D1's wake-up wire (KL15) is the emergency stop:** switched off, the D1 stops straight away, whatever the Cerbo says.
-  If KL15 is joined to KL30 on one always-on 12 V wire (as on the LTV1), there's no switch: pull that wire's fuse,
+  If KL15 is joined to KL30 on one always-on 12 V wire (as on the LVT1), there's no switch: pull that wire's fuse,
   or open the D1's power fuses or breaker.
 
 Before relying on Off, Buck or Boost, do the **"hand-back" test** in the Safe Test Plan (see the next section for why).
@@ -213,7 +213,7 @@ The worst case is a full 48 V battery (58 V) with the 12 V side sagging to 12.3 
 `boost_current_limit_max = 23` (120 × 12.3 × 0.92 ÷ 58). Measure with a clamp meter on the 12 V cable during the
 Safe Test Plan's boost step to confirm, because efficiency drops at high power and the real current can be higher.
 
-**Stock Grand Design LTV1.** The shipped `config.ini` is already set for its 2 AWG cable and 150 A fuse:
+**Stock Grand Design LVT1.** The shipped `config.ini` is already set for its 2 AWG cable and 150 A fuse:
 `buck_current_limit_max = 120` and `boost_current_limit_max = 23`. Nobody can choose more. Left on its own, the
 D1 can draw well over 150 A from the 12 V side: up to about 200 A when boosting, and 178 A when bucking. That's
 more than the cable and fuse are meant for. In **Automatic** (with limits, the default), and in Buck or Boost, the Cerbo holds it to

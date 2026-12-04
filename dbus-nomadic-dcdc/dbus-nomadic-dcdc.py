@@ -65,7 +65,7 @@ DEFAULTS = {
         'boost_voltage': '55.2',
         'boost_voltage_min': '42.0',
         'boost_voltage_max': '57.8',
-        # Current limits: the same safe values as the shipped config.ini (stock LTV1: 2 AWG cable on a
+        # Current limits: the same safe values as the shipped config.ini (stock LVT1: 2 AWG cable on a
         # 150 A fuse), so a missing or damaged config.ini never falls back to the D1's factory
         # 178 A / 57 A. Raise them only in config.ini, and only for upgraded cable and fuses.
         'buck_current_limit': '100',
